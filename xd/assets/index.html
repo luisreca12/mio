@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prioridades | Organizador de tareas</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <!-- Encabezado: nombre del proyecto y descripción breve -->
+  <header class="encabezado">
+    <h1 class="encabezado-titulo">Prioridades</h1>
+    <p class="encabezado-texto">Anota tus tareas, ordénalas por urgencia y mira cuánto llevas avanzado.</p>
+  </header>
+
+  <main class="contenido">
+
+    <!-- Columna izquierda: formulario y calendario -->
+    <div class="columna">
+
+      <!-- Sección 1: formulario de entrada de datos -->
+      <section class="panel" aria-labelledby="tituloFormulario">
+        <h2 class="panel-titulo" id="tituloFormulario">Nueva tarea</h2>
+
+        <form id="formTarea" novalidate>
+          <label class="campo-etiqueta" for="inputNombre">¿Qué tienes que hacer?</label>
+          <input class="campo" type="text" id="inputNombre" maxlength="60"
+                 placeholder="Ej: Estudiar para el examen de redes">
+
+          <label class="campo-etiqueta" for="selectPrioridad">Prioridad</label>
+          <select class="campo" id="selectPrioridad">
+            <option value="3">Alta: es urgente</option>
+            <option value="2" selected>Media: esta semana</option>
+            <option value="1">Baja: cuando pueda</option>
+          </select>
+
+          <label class="campo-etiqueta" for="selectTipo">Tipo de tarea</label>
+          <select class="campo" id="selectTipo">
+            <option value="normal" selected>Normal: se hace una vez</option>
+            <option value="semanal">Semanal: activa toda la semana, se reinicia cada lunes</option>
+          </select>
+
+          <!-- Aquí JavaScript muestra los errores de validación -->
+          <p class="mensaje-error" id="mensajeError" role="alert"></p>
+
+          <button class="boton" type="submit" id="botonAgregar">Agregar tarea</button>
+        </form>
+      </section>
+
+      <!-- Sección 3: calendario con los días en que cumpliste tareas -->
+      <section class="panel" aria-labelledby="tituloCalendario">
+        <h2 class="panel-titulo" id="tituloCalendario">Días cumplidos</h2>
+
+        <div class="calendario-cabecera">
+          <button class="boton-accion" type="button" id="botonMesAnterior" aria-label="Mes anterior">&lsaquo;</button>
+          <strong id="tituloMes"></strong>
+          <button class="boton-accion" type="button" id="botonMesSiguiente" aria-label="Mes siguiente">&rsaquo;</button>
+        </div>
+
+        <!-- JavaScript dibuja aquí los días del mes -->
+        <div class="calendario" id="calendario"></div>
+
+        <p class="calendario-detalle" id="detalleDia">Toca un día marcado para ver qué cumpliste.</p>
+      </section>
+
+    </div>
+
+    <!-- Sección 2: resultados (avance, resumen y lista de tareas) -->
+    <section class="panel" aria-labelledby="tituloLista">
+      <h2 class="panel-titulo" id="tituloLista">Mis tareas</h2>
+
+      <!-- Barra de progreso: porcentaje de tareas completadas -->
+      <div class="progreso">
+        <div class="barra" aria-hidden="true">
+          <div class="barra-relleno" id="barraRelleno"></div>
+        </div>
+        <p class="progreso-texto" id="textoProgreso"></p>
+        <p class="progreso-animo" id="mensajeAnimo"></p>
+      </div>
+
+      <!-- Pendientes por prioridad -->
+      <ul class="resumen" id="resumenPrioridades">
+        <li class="resumen-item resumen-alta">Alta: <strong id="contAlta">0</strong></li>
+        <li class="resumen-item resumen-media">Media: <strong id="contMedia">0</strong></li>
+        <li class="resumen-item resumen-baja">Baja: <strong id="contBaja">0</strong></li>
+      </ul>
+
+      <label class="campo-etiqueta" for="selectFiltro">Mostrar</label>
+      <select class="campo campo-filtro" id="selectFiltro">
+        <option value="todas">Todas</option>
+        <option value="pendientes">Solo pendientes</option>
+        <option value="completadas">Solo completadas</option>
+      </select>
+
+      <!-- JavaScript agrega aquí cada tarea -->
+      <ul class="lista" id="listaTareas"></ul>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto final: Diseño y Desarrollo de Software</p>
+  </footer>
+
+  <script src="JS/script.js"></script>
+</body>
+</html>
