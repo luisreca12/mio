@@ -1,0 +1,358 @@
+/* ===== Variables de diseño (colores y tipografía) ===== */
+:root {
+  --fondo: #e9eef4;
+  --tinta: #14213d;
+  --panel: #ffffff;
+  --borde: #c9d3e0;
+  --texto-suave: #4a5a73;
+
+  --alta: #c8323c;
+  --alta-claro: #fbe3e5;
+  --alta-texto: #8f1d26;
+  --media: #d98e04;
+  --media-claro: #fdf0d2;
+  --media-texto: #7a4f00;
+  --baja: #2f7f6f;
+  --baja-claro: #dcf1ec;
+  --baja-texto: #1d5a4e;
+
+  --fuente: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  line-height: 1.5;
+}
+
+/* ===== Encabezado y pie ===== */
+.encabezado {
+  background: var(--tinta);
+  color: #ffffff;
+  padding: 32px 24px;
+}
+
+.encabezado-titulo {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.encabezado-texto {
+  margin: 4px 0 0;
+  color: #c4cfe0;
+}
+
+.pie {
+  padding: 24px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ===== Distribución principal ===== */
+.contenido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (min-width: 800px) {
+  .contenido {
+    grid-template-columns: 340px 1fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.panel-titulo {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+/* ===== Formulario ===== */
+.campo-etiqueta {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: #ffffff;
+}
+
+.campo:focus-visible,
+.boton:focus-visible,
+.boton-accion:focus-visible {
+  outline: 3px solid #4d7cff;
+  outline-offset: 2px;
+}
+
+.mensaje-error {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: var(--alta-texto);
+  font-size: 0.9rem;
+}
+
+.boton {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #263a63;
+}
+
+/* ===== Progreso ===== */
+.barra {
+  height: 14px;
+  background: #e1e7f0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  width: 0;
+  height: 100%;
+  background: var(--baja);
+  transition: width 0.4s ease;
+}
+
+.progreso-texto {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.progreso-animo {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ===== Resumen por prioridad ===== */
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen-item {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.resumen-alta  { background: var(--alta-claro);  color: var(--alta-texto); }
+.resumen-media { background: var(--media-claro); color: var(--media-texto); }
+.resumen-baja  { background: var(--baja-claro);  color: var(--baja-texto); }
+
+.campo-filtro {
+  max-width: 220px;
+}
+
+/* ===== Lista de tareas ===== */
+.lista {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: #f7f9fc;
+  border: 1px solid var(--borde);
+  border-left-width: 8px;
+  border-radius: 6px;
+}
+
+.tarea-alta  { border-left-color: var(--alta); }
+.tarea-media { border-left-color: var(--media); }
+.tarea-baja  { border-left-color: var(--baja); }
+
+.tarea-nombre {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.tarea-completada .tarea-nombre {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+.tarea-completada {
+  opacity: 0.7;
+}
+
+.etiqueta {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.etiqueta-alta  { background: var(--alta-claro);  color: var(--alta-texto); }
+.etiqueta-media { background: var(--media-claro); color: var(--media-texto); }
+.etiqueta-baja  { background: var(--baja-claro);  color: var(--baja-texto); }
+
+.boton-accion {
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.boton-accion:hover {
+  background: #eef2f8;
+}
+
+.boton-eliminar {
+  color: var(--alta-texto);
+}
+
+.lista-vacia {
+  padding: 20px 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .barra-relleno {
+    transition: none;
+  }
+}
+
+/* Tareas en pantallas pequeñas: se apilan los botones */
+@media (max-width: 520px) {
+  .tarea {
+    flex-wrap: wrap;
+  }
+}
+
+/* ===== Columna izquierda (formulario + calendario) ===== */
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== Etiqueta de tarea semanal ===== */
+.etiqueta-semanal {
+  background: #e3e9f5;
+  color: #25397a;
+}
+
+/* ===== Calendario ===== */
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendario-dia-semana {
+  padding: 4px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.calendario-dia {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.calendario-dia:focus-visible {
+  outline: 3px solid #4d7cff;
+  outline-offset: 2px;
+}
+
+/* Día en que se cumplió al menos una tarea */
+.dia-cumplido {
+  background: var(--baja);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Día de hoy */
+.dia-hoy {
+  border-color: var(--tinta);
+  border-width: 2px;
+}
+
+/* Cantidad de tareas cumplidas ese día */
+.dia-cantidad {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 0.65rem;
+}
+
+.calendario-detalle {
+  min-height: 3em;
+  margin: 12px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
