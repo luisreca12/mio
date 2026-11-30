@@ -222,6 +222,9 @@ function eliminarTarea(id) {
   tareas = tareas.filter(function (tarea) {
     return tarea.id !== id;
   });
+   historial = historial.filter(function (registro) {
+    return registro.idTarea !== id;
+  });
   guardarDatos();
   actualizarPantalla();
 }
