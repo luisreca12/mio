@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha de pintura Kolor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main>
+<h1>Ficha de pintura Kolor</h1>
+<p class="sub">Elige el color, la línea y el acabado para generar la ficha.</p>
+
+<div class="card">
+<label class="t" for="code"><span class="n">1</span>Código del color</label>
+<input type="text" id="code" placeholder="Ej.: OR-151" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8">
+<p class="hint">Familias: BL, GR, NE, OR, OW, PU, RE, V, YE. Puedes escribirlo con o sin guion.</p>
+<p class="err" id="e1" role="alert"></p>
+</div>
+
+<div class="card">
+<fieldset>
+<legend><span class="n">2</span>Línea</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="line" value="interior"><span>Interior</span></label>
+<label class="opt"><input type="radio" name="line" value="exterior"><span>Exterior</span></label>
+</div>
+<p class="err" id="e2" role="alert"></p>
+</fieldset>
+</div>
+
+<div class="card">
+<fieldset>
+<legend><span class="n">3</span>Acabado</legend>
+<div class="opts" id="fin"></div>
+<p class="hint" id="finhint">Primero elige la línea para ver los acabados disponibles.</p>
+<p class="err" id="e3" role="alert"></p>
+</fieldset>
+</div>
+
+<div class="row">
+<button class="p" id="go" type="button">Generar ficha</button>
+<button id="clr" type="button">Limpiar</button>
+</div>
+
+<div class="card" id="res" style="margin-top:16px" aria-live="polite">
+<h2 class="noprint">Ficha de la pintura</h2>
+<div class="label" id="label">
+<div class="brand">KOLOR</div>
+<div class="code" id="rc"></div>
+<div class="spec"><span>Línea</span><b id="rl"></b></div>
+<div class="spec"><span>Acabado</span><b id="rf"></b></div>
+</div>
+<div class="row noprint"><button class="p" id="pr" type="button">Imprimir etiqueta</button><button id="cp" type="button">Copiar resumen</button></div>
+<p id="msg"></p>
+</div>
+</main>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
